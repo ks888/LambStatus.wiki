@@ -10,7 +10,7 @@ If the newer version of LambStatus is available, you can easily update the exist
 
 3. Select `Specify an Amazon S3 template URL` and enter the template url. Then, click the `Next` button.
 
-    The newest template url is `https://s3-ap-northeast-1.amazonaws.com/lambstatus/cf-template/0.3.1/lamb-status.yml`
+    The latest template url is `https://s3-ap-northeast-1.amazonaws.com/lambstatus/cf-template/0.3.1/lamb-status.yml`
 
     ![CloudFormationWizard1](https://raw.githubusercontent.com/wiki/ks888/LambStatus/images/UpdateStack3.png)
 
