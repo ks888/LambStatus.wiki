@@ -4,7 +4,7 @@ This is the API documentation of the LambStatus API v0. The API is still experim
 
 The API calls require an API key in the call header. Follow the steps below to generate a new API key.
 
-1. Open the "settings" page
+1. Open the "Settings" page
 
 2. Click the "+" icon
 
