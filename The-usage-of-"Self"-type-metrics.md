@@ -1,8 +1,8 @@
-This page explains how to use "Self" metrics type.
+This page explains how to use "Self" type metrics.
 
 ## What is it?
 
-"Self" metrics type is one of metrics type, like "CloudWatch" type. Unlike other metrics types, LambStatus does not automatically collect data points and you need to submit data points via LambStatus API.
+"Self" type metrics is one of metrics type, like "CloudWatch" type. Unlike other metrics types, LambStatus does not automatically collect data points and you need to submit data points via LambStatus API.
 
 This type would be helpful if you're monitoring your system by yourself or LambStatus does not support your monitoring service yet.
 
@@ -16,7 +16,7 @@ This type would be helpful if you're monitoring your system by yourself or LambS
 
 2. Create a metric
 
-   Next, create a "self"-type metric. Visit the "Metrics" page at first.
+   Next, create a "Self" type metric. Visit the "Metrics" page at first.
 
    Click the "+ Metric" button.
 
