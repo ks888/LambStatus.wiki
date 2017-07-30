@@ -2,9 +2,9 @@ This page explains how to use "Self" type metrics.
 
 ## What is it?
 
-"Self" type metrics is one of metrics type, like "CloudWatch" type. Unlike other metrics types, LambStatus does not automatically collect data points and you need to submit data points via LambStatus API.
+"Self" type metrics is one of metrics types, like "CloudWatch" type. Unlike other metrics types, the data points of "Self" type metrics are not automatically collected and you need to submit them via LambStatus API.
 
-This type would be helpful if you're monitoring your system by yourself or LambStatus does not support your monitoring service yet.
+This type would be helpful if you're using your own monitoring system or LambStatus does not support your monitoring service yet.
 
 ## Usage
 
@@ -22,13 +22,17 @@ This type would be helpful if you're monitoring your system by yourself or LambS
 
    Choose the "Self" option.
 
-   Enter other parameters as you like, and click the "ADD" button.
+   Enter other parameters and click the "ADD" button.
 
-3. Send data points
+3. Run the script to send data points
 
-   Here is the code snippet in Python to send data points. Replace `<your API key>` and `<your metric ID>` with the appropriate value.
+   Click the "Preview" button of the metric you've just created.
 
-   ```
-   ```
+   Click the link to the script at the bottom of the "Preview" dialog.
 
-   This code snippet uses the `POST /v0/metrics/data` API. See the API documentation for more details.
+   Copy the script and run it on your local machine.
+
+   Tips: This script uses the `POST /v0/metrics/data` API. See the API documentation for more details.
+
+   Click the "Preview" button of the metric again. If the graph shows the data points you've just sent, success!
+
