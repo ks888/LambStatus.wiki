@@ -34,5 +34,5 @@ This type would be helpful if you're using your own monitoring system or LambSta
 
    Tips: This script uses the `POST /v0/metrics/data` API. See [the API documentation](https://github.com/ks888/LambStatus/wiki/LambStatus-API-v0) for more details.
 
-   Click the "Preview" button of the metric again. If the graph shows the data points you've just sent, success!
+   Click the "Preview" button of the metric again. If the graph shows the data points you've just sent, it works!
 
