@@ -16,4 +16,63 @@ Each API token is limited to 10 requests / second.
 
 ## Metrics
 
-### Submit data for "Self" type metrics
+### Submit data points for "Self" type metrics
+
+If the metric is "Self" type, you can submit data points via this endpoint.
+
+```
+Request:
+  Endpoint: POST https://[your API ID].execute-api.eu-central-1.amazonaws.com/prod/v0/metrics/data
+  Body:
+    {
+      "[metric id]": [
+        {
+          "timestamp": string (the format must be `YYYY-MM-DDThh:mm:ss.sssZ`),
+          "value": number
+        },
+        ...
+      ],
+      ...
+    }
+   Body Example:
+    {
+      "0rbZByN44Jyd": [
+        {
+          "timestamp": "2017-06-05T00:00:00.000Z",
+          "value": 1
+        },
+        {
+          "timestamp": "2017-06-05T00:01:00.000Z",
+          "value": 2
+        }
+      ],
+      "JoNelzrwJzmc": [
+        {
+          "timestamp": "2017-06-05T00:00:00.000Z",
+          "value": 10
+        }
+      ]
+    }
+
+Response (successful case):
+  Code: 200
+  Body:
+    Same format as request body. However, its contents is the ACTUAL values saved in the storage.
+    Some data points may be omitted or the second part of a timestamp may be discarded due to constraints below.
+
+Response (auth failure case):
+  Code: 403
+  Body:
+    {
+      "message": string
+    }
+
+Response (other failure case):
+  Code: 400
+  Body:
+
+```
+
+Note that there are several constraints:
+* 
+
