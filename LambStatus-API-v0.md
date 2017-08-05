@@ -81,6 +81,6 @@ Response (other failure case):
 ```
 
 Note that there are several constraints:
+* The second part of the timestamp is discarded. For example, the timestamp `2017-06-05T00:00:11.111Z` is saved as `2017-06-05T00:00:00.000Z`
 * The data points are saved by the minutes. If there are multiple points in one minute, only the latest point is saved.
-* 
-
+* The number of data points per request must be equal to or less than 3000.
