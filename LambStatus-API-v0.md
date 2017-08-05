@@ -4,7 +4,11 @@ This is the API documentation of the LambStatus API v0. The API is still experim
 
 The API calls require an API key in the call header. To get a key, visit the "Settings" page at first. There should be one or more API keys.
 
+   <img src="https://raw.githubusercontent.com/wiki/ks888/LambStatus/images/API1.png" width="600">
+
 If there is no key, create a new one by clicking the "+" icon and then the "SAVE" button.
+
+   <img src="https://raw.githubusercontent.com/wiki/ks888/LambStatus/images/API2.png" width="600">
 
 Pass your API key in a `x-api-key` header. Here is the curl example:
 
