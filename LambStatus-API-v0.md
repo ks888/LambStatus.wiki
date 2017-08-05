@@ -22,7 +22,7 @@ Each API token is limited to 10 requests / second.
 
 ### Submit data points
 
-If the metric is "Self" type, you can submit data points via this endpoint.
+If the metric is "Self" type, you can submit data points via this endpoint (see [this wiki page](https://github.com/ks888/LambStatus/wiki/The-usage-of-%22Self%22-type-metrics) to start using the "Self" type metric).
 
 ```
 Request:
