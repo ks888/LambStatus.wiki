@@ -32,7 +32,7 @@ This type would be helpful if you're using your own monitoring system or LambSta
 
    Copy the script and run it on your local machine.
 
-   Tips: This script uses the `POST /v0/metrics/data` endpoint. See [the API documentation](https://github.com/ks888/LambStatus/wiki/LambStatus-API-v0) for more details.
+   Tips: This script uses the `POST /v0/metrics/data` endpoint. See [the API documentation](https://github.com/ks888/LambStatus/wiki/LambStatus-API-v0#submit-data-points) for more details.
 
    Click the "Preview" button of the metric again. If the graph shows the data points you've just sent, it works!
 
