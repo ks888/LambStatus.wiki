@@ -146,6 +146,21 @@ Data transfer cost from S3 to CloudFront is free.
 
 [Pricing page](https://aws.amazon.com/cloudfront/pricing/)
 
+The cost of CloudFront is based on the number of requests and the amount of data transferred out.
+
 #### Data Transfer Costs
 
+As we assumed, the 100 + 5 KB size data is transferred to each user. The data transfer cost differs depending on the regions: $0.085/GB in US, $0.085/GB in Europe and $0.140/GB in Asia. Since there are 10,000 visitors from US, 10,000 visitors from Europe and 10,000 visitors from Asia, the average cost is $0.103/GB. So the total cost is:
+
+```
+0.105 (MB/user) / 1024 * 30000 (users) * 0.103 (USD/GB) = 0.316 (USD)
+```
+
 #### Requests
+
+As we assumed, each user sends 10 + 8 requests per visit. The request cost differs depending on the regions: $0.0100/10000 in US, $0.0120/10000 in Europe and $0.0120/10000 in Asia. Since there are 10,000 visitors from US, 10,000 visitors from Europe and 10,000 visitors from Asia, the average cost is $0.01133/10000. So the total cost is:
+
+```
+17 (requests / user) * 30000 (users) / 10000 * 0.01133 (USD/request) = 0.5778 (USD)
+```
+
