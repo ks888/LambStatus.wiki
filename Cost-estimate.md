@@ -20,12 +20,12 @@ Finally, there are some assumptions about the infrastructure and AWS:
 
 |Service|Cost|
 |---|---|
-|Lambda|$0.00371|
-|API Gateway|$0.0105|
+|Lambda|$0.000372|
+|API Gateway|$0.00105|
 |DynamoDB|$0.000|
 |S3|$0.000855|
 |CloudFront|$0.893|
-|Total|*$0.908*|
+|Total|*$0.895*|
 
 Although other services like Amazon Cognito and Amazon SNS are used slightly, their costs are too small to consider.
 
@@ -40,13 +40,13 @@ The cost of Lambda is based on the number of requests for functions and the time
 There are CloudFront and API Gateway in front of Lambda functions, and all requests to the public APIs are cached in the CloudFront for 10 seconds. So, the total number of requests is:
 
 ```
-10 (APIs) * 6 (requests/1 minute) * 5 (minutes) = 3000 (requests)
+6 (requests/minute) * 5 (minutes) * 10 (APIs) = 300 (requests)
 ```
 
 Since it takes $0.0000002 per request, the total cost is:
 
 ```
-3000 (requests) * 0.0000002 (USD/request) = 0.0006 (USD)
+300 (requests) * 0.0000002 (USD/request) = 0.00006 (USD)
 ```
 
 #### Duration
@@ -54,13 +54,13 @@ Since it takes $0.0000002 per request, the total cost is:
 Assuming each API call takes 500ms, the total duration is:
 
 ```
-3000 (requests) * 500 (ms/request) = 1500000 (ms)
+300 (requests) * 500 (ms/request) = 150000 (ms)
 ```
 
 Since the memory size for public APIs is 128MB, it takes $0.000000208 per 100ms. So:
 
 ```
-1500000 (ms) / 100 * 0.000000208 (USD/100ms) = 0.00312 (USD)
+150000 (ms) / 100 * 0.000000208 (USD/100ms) = 0.000312 (USD)
 ```
 
 ## Amazon API Gateway
@@ -74,18 +74,18 @@ The cost of API Gateway is based on the API calls you receive and the amount of 
 As well as Lambda, there is CloudFront in front of API Gateway and all requests to the public APIs are cached in the CloudFront for 10 seconds. So, the total number of requests is:
 
 ```
-10 (APIs) * 6 (requests/1 minute) * 5 (minutes) = 3000 (requests)
+6 (requests/1 minute) * 5 (minutes) * 10 (APIs) = 300 (requests)
 ```
 
 Since it takes $3.50 per million API calls, the total cost is:
 
 ```
-3000 (requests) / 1000000 * 3.5 (USD/million req) = 0.0105 (USD)
+300 (requests) / 1000000 * 3.5 (USD/million req) = 0.00105 (USD)
 ```
 
 #### Data Transfer Costs
 
-You will be charged for *out-to-Internet* data transfer, and the data from API gateway is transferred to CloudFront, the cost is merely $0.
+You will be charged for *out-to-Internet* data transfer and the data from API gateway is transferred to CloudFront, so the cost is merely $0.
 
 ## Amazon DynamoDB
 
@@ -95,7 +95,7 @@ The cost of DynamoDB is based on the Provisioned Throughput and the Indexed Data
 
 #### Provisioned Throughput (Read)
 
-Each Lambda function for the public APIs typically accesses just one table and read several entities. Also, since all requests to the public APIs are cached in the CloudFront for 10 seconds, these Lambda functions is invoked in every 10 seconds at most. So we assume the 1 RCU per table is enough.
+Each Lambda function for the public APIs typically accesses just one table and read several entities. Also, since all requests to the public APIs are cached in the CloudFront for 10 seconds, these Lambda functions are invoked in every 10 seconds at most. So we assume the 1 RCU per table is enough.
 
 It takes $0.09 per RCU and there are 7 tables. Also, we assume you haven’t consumed your free tier allotment (25 RCUs). so the total cost is:
 
@@ -106,7 +106,7 @@ Thanks to the 25 RCUs free tier, the actual cost is $0.
 
 #### Provisioned Throughput (Write)
 
-Each Lambda function for the public APIs do no write operations. So we assume the 1 WCU per table is enough.
+Lambda functions for the public APIs do no write operations. So the 1 WCU per table is enough.
 
 It takes $0.47 per WCU and there are 7 tables. Also, we assume you haven’t consumed your free tier allotment (25 WCUs). so the total cost is:
 
@@ -117,7 +117,7 @@ Thanks to the 25 WCUs free tier, the actual cost is $0.
 
 #### Indexed Data Storage
 
-The size of each entity in the tables is at most 1KB and the number of entities will not exceed 1000. Since it takes just $0.25 per GB, we assume the storage cost is merely $0.
+The size of each item in the tables is at most 1KB and the number of items will not exceed 1000. Since it takes just $0.25 per GB, we assume the storage cost is merely $0.
 
 ## Amazon S3
 
@@ -127,7 +127,7 @@ The cost of S3 is based on the stored data size, the number of requests and the 
 
 #### Storage
 
-The system stores static files like html and js and metrics data files in the S3 bucket. The static file size is too small to consider, but the metrics data size can be kind of large. We assume the collected data size is 100KB per day and there are data for 1 year. Since it takes $0.023 per GB, the cost is:
+The system stores static files like html and js and metrics data files in the S3 bucket. The static file size is too small to consider, but the metrics data size can be kind of large. We assume the metrics data size increases by 100KB a day and there are data for 1 year. Since it takes $0.023 per GB, the cost is:
 
 ```
 100 (KB) * 365 (days/year) / (1024 * 1024) * 0.023 (USD/GB) = 0.0008 (USD)
