@@ -1,6 +1,6 @@
 We estimate the LambStatus system takes just *$1 to handle 30,000 visitors*. This page explains how we calculated the cost.
 
-### Assumptions
+## Assumptions
 
 We assume that the details of the 30,000 visitors are like this:
 * 30,000 unique users visit your status page for *5 minutes*. A status page usually gets very low traffic and occasionally huge traffic. 
@@ -20,7 +20,7 @@ Finally, there are some assumptions about the infrastructure and AWS:
 
 We consider the costs of AWS Lambda, Amazon API Gateway, Amazon DynamoDB, Amazon CloudFront and Amazon S3. Other services like Amazon Cognito and Amazon SNS are used slightly, but their costs are too small to consider.
 
-### AWS Lambda
+## AWS Lambda
 
 [Pricing page](https://aws.amazon.com/lambda/pricing/)
 
@@ -54,7 +54,7 @@ Since the memory size for public APIs is 128MB, it takes $0.000000208 per 100ms.
 1500000 (ms) / 100 * 0.000000208 (USD/100ms) = 0.00312 (USD)
 ```
 
-### Amazon API Gateway
+## Amazon API Gateway
 
 [Pricing page](https://aws.amazon.com/api-gateway/pricing/)
 
@@ -78,7 +78,7 @@ Since it takes $3.50 per million API calls, the total cost is:
 
 You will be charged for *out-to-Internet* data transfer, and the data from API gateway is transferred to CloudFront, the cost is merely $0.
 
-### Amazon DynamoDB
+## Amazon DynamoDB
 
 [Pricing page](https://aws.amazon.com/dynamodb/pricing/)
 
@@ -108,8 +108,44 @@ Thanks to the 25 WCUs free tier, the actual cost is $0.
 
 #### Indexed Data Storage
 
-The size of each entity in the tables is at most 1KB and the number of entities will not exceed 1000. Since it takes $0.25 per GB, we assume the storage cost is merely $0.
+The size of each entity in the tables is at most 1KB and the number of entities will not exceed 1000. Since it takes just $0.25 per GB, we assume the storage cost is merely $0.
 
-### Amazon S3
+## Amazon S3
 
-### Amazon CloudFront
+[Pricing page](https://aws.amazon.com/s3/pricing/)
+
+The cost of S3 is based on the stored data size, the number of requests and the amount of data transferred out.
+
+#### Storage
+
+The system stores static files like html and js and metrics data files in the S3 bucket. The static file size is too small to consider, but the metrics data size can be kind of large. We assume the collected data size is 100KB per day and there are data for 1 year. Since it takes $0.023 per GB, the cost is:
+
+```
+100 (KB) * 365 (days/year) / (1024 * 1024) * 0.023 (USD/GB) = 0.0008 (USD)
+```
+
+#### Requests
+
+There are CloudFront in front of S3 buckets, and js/css files are cached for 1 year and html and json data files are cached for 10 seconds. So, we consider only html and json data files here and there are 5 such files in total. So, the total number of requests is:
+
+```
+5 (files) * 6 (requests/1 minute) * 5 (minutes) = 150 (requests)
+```
+
+Since it takes $0.0037 per 10,000 requests, the total cost is:
+
+```
+150 (requests) / 10000 * 0.0037 (USD/request) = 0.000055 (USD)
+```
+
+#### Data Transfer Costs
+
+Data transfer cost from S3 to CloudFront is free.
+
+## Amazon CloudFront
+
+[Pricing page](https://aws.amazon.com/cloudfront/pricing/)
+
+#### Data Transfer Costs
+
+#### Requests
