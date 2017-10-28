@@ -9,7 +9,7 @@ We assumes that the details of the 30,000 visitors are like this:
 
 Also, when 1 user visits the status page, the client sends these requests:
 * 8 requests to load assets like html and js. The data transfer size is 100KB in total.
-* 10 API requests to load dynamic data like an incident status. The data transfer size is 500B in total.
+* 10 API requests to load dynamic data like an incident status. The data transfer size is 5KB in total.
 
 Finally, there are some assumptions about the infrastructure and AWS:
 * The region is us-west-2.
