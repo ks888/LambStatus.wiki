@@ -22,6 +22,26 @@ We consider the costs of AWS Lambda, Amazon API Gateway, Amazon DynamoDB, Amazon
 
 ### AWS Lambda
 
+[Pricing page](https://aws.amazon.com/lambda/pricing/)
+
+The cost of Lambda is based on the number of requests for functions and the time the code executes.
+
+#### Requests
+
+There are CloudFront and API Gateway in front of Lambda functions, and all requests to the public APIs are cached in the CloudFront for 10 seconds. So, the total number of requests is:
+
+```
+10 (APIs) * 6 (requests/1 minute) * 5 (minutes) = 3000 (requests)
+```
+
+Since it takes $0.0000002 per request, the total cost is:
+
+```
+3000 (requests) * 0.0000002 (USD/request) = 0.0006 (USD)
+```
+
+#### Duration
+
 ### Amazon API Gateway
 
 ### Amazon DynamoDB
