@@ -14,7 +14,7 @@ Also, when 1 user visits the status page, the client sends these requests:
 Finally, there are some assumptions about the infrastructure and AWS:
 * The region is us-west-2.
 * Free tier offers that expire 12 months are *expired*. API Gateway, S3 and CloudFront fall under this category.
-* For free tier offers that never expire, free requests and capacities are still remaining. DynamoDB and Lambda fall under this category.
+* For free tier offers that never expire, you haven’t consumed your free tier allotment. DynamoDB and Lambda fall under this category.
 
 ### Related AWS services
 
@@ -79,6 +79,36 @@ Since it takes $3.50 per million API calls, the total cost is:
 You will be charged for *out-to-Internet* data transfer, and the data from API gateway is transferred to CloudFront, the cost is merely $0.
 
 ### Amazon DynamoDB
+
+[Pricing page](https://aws.amazon.com/dynamodb/pricing/)
+
+The cost of DynamoDB is based on the Provisioned Throughput and the Indexed Data Storage.
+
+#### Provisioned Throughput (Read)
+
+Each Lambda function for the public APIs typically accesses just one table and read several entities. Also, since all requests to the public APIs are cached in the CloudFront for 10 seconds, these Lambda functions is invoked in every 10 seconds at most. So we assume the 1 RCU per table is enough.
+
+It takes $0.09 per RCU and there are 7 tables. Also, we assume you haven’t consumed your free tier allotment (25 RCUs). so the total cost is:
+
+```
+1 (RCU) * 0.09 (USD/RCU) * 7 (tables) = 0.63 (USD)
+Thanks to the 25 RCUs free tier, the actual cost is $0.
+```
+
+#### Provisioned Throughput (Write)
+
+Each Lambda function for the public APIs do no write operations. So we assume the 1 WCU per table is enough.
+
+It takes $0.47 per WCU and there are 7 tables. Also, we assume you haven’t consumed your free tier allotment (25 WCUs). so the total cost is:
+
+```
+1 (WCU) * 0.47 (USD/WCU) * 7 (tables) = 3.29 (USD)
+Thanks to the 25 WCUs free tier, the actual cost is $0.
+```
+
+#### Indexed Data Storage
+
+The size of each entity in the tables is at most 1KB and the number of entities will not exceed 1000. Since it takes $0.25 per GB, we assume the storage cost is merely $0.
 
 ### Amazon S3
 
