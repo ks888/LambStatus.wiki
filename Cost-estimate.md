@@ -42,6 +42,18 @@ Since it takes $0.0000002 per request, the total cost is:
 
 #### Duration
 
+Assuming each API call takes 500ms, the total duration is:
+
+```
+3000 (requests) * 500 (ms/request) = 1500000 (ms)
+```
+
+Since the memory size for public APIs is 128MB, it takes $0.000000208 per 100ms.
+
+```
+1500000 (ms) / 100 (ms) * 0.000000208 (USD/100ms) = 0.00312 (USD)
+```
+
 ### Amazon API Gateway
 
 ### Amazon DynamoDB
