@@ -7,18 +7,27 @@ We assume that the details of the 30,000 visitors are like this:
 * They visit only the top page. The top page usually gives them enough information to know the service status.
 * 10,000 visitors from US, 10,000 visitors from Europe and 10,000 visitors from Asia.
 
-Also, when 1 user visits the status page, the client sends these requests:
-* 8 requests to load assets like html and js. The data transfer size is 100KB in total.
+Also, when 1 user visits the status page, its client sends these requests:
+* 8 requests to load static assets like html and js. The data transfer size is 100KB in total.
 * 10 API requests to load dynamic data like an incident status. The data transfer size is 5KB in total.
 
 Finally, there are some assumptions about the infrastructure and AWS:
-* The region is us-west-2.
+* The region of the system is us-west-2.
 * Free tier offers that expire 12 months are *expired*. API Gateway, S3 and CloudFront fall under this category.
 * For free tier offers that never expire, you haven’t consumed your free tier allotment. DynamoDB and Lambda fall under this category.
 
-### Related AWS services
+## Summary
 
-We consider the costs of AWS Lambda, Amazon API Gateway, Amazon DynamoDB, Amazon CloudFront and Amazon S3. Other services like Amazon Cognito and Amazon SNS are used slightly, but their costs are too small to consider.
+|Service|Cost|
+|---|---|
+|Lambda|$0.00371|
+|API Gateway|$0.0105|
+|DynamoDB|$0.000|
+|S3|$0.000855|
+|CloudFront|$0.893|
+|Total|*$0.908*|
+
+Although other services like Amazon Cognito and Amazon SNS are used slightly, their costs are too small to consider.
 
 ## AWS Lambda
 
