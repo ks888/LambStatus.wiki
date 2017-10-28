@@ -48,13 +48,35 @@ Assuming each API call takes 500ms, the total duration is:
 3000 (requests) * 500 (ms/request) = 1500000 (ms)
 ```
 
-Since the memory size for public APIs is 128MB, it takes $0.000000208 per 100ms.
+Since the memory size for public APIs is 128MB, it takes $0.000000208 per 100ms. So:
 
 ```
-1500000 (ms) / 100 (ms) * 0.000000208 (USD/100ms) = 0.00312 (USD)
+1500000 (ms) / 100 * 0.000000208 (USD/100ms) = 0.00312 (USD)
 ```
 
 ### Amazon API Gateway
+
+[Pricing page](https://aws.amazon.com/api-gateway/pricing/)
+
+The cost of API Gateway is based on the API calls you receive and the amount of data transferred out.
+
+#### API Calls
+
+As well as Lambda, there is CloudFront in front of API Gateway and all requests to the public APIs are cached in the CloudFront for 10 seconds. So, the total number of requests is:
+
+```
+10 (APIs) * 6 (requests/1 minute) * 5 (minutes) = 3000 (requests)
+```
+
+Since it takes $3.50 per million API calls, the total cost is:
+
+```
+3000 (requests) / 1000000 * 3.5 (USD/million req) = 0.0105 (USD)
+```
+
+#### Data Transfer Costs
+
+You will be charged for *out-to-Internet* data transfer, and the data from API gateway is transferred to CloudFront, the cost is merely $0.
 
 ### Amazon DynamoDB
 
