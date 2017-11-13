@@ -12,6 +12,10 @@ If the newer version of LambStatus is available, you can easily update the exist
 
     The latest template url is `https://s3-ap-northeast-1.amazonaws.com/lambstatus/cf-template/0.4.2/lamb-status.yml`
 
-    ![CloudFormationWizard1](https://raw.githubusercontent.com/wiki/ks888/LambStatus/images/UpdateStack3.png)
+    ![Update Stack](https://raw.githubusercontent.com/wiki/ks888/LambStatus/images/UpdateStack3.png)
 
-4. Click the `Next` button 2 times, then click the `Update` button.
+4. Click the `Next` button 2 times
+
+5. Check the acknowledgment checkbox at the bottom and click the `Update` button.
+
+    ![Update Stack](https://raw.githubusercontent.com/wiki/ks888/LambStatus/images/UpdateStack4.png)
