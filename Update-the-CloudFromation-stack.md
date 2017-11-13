@@ -14,7 +14,7 @@ If the newer version of LambStatus is available, you can easily update the exist
 
     ![Update Stack](https://raw.githubusercontent.com/wiki/ks888/LambStatus/images/UpdateStack3.png)
 
-4. Click the `Next` button 2 times
+4. Click the `Next` button 2 times.
 
 5. Check the acknowledgment checkbox at the bottom and click the `Update` button.
 
