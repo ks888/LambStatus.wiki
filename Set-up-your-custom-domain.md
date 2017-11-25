@@ -19,6 +19,8 @@ By default, the status page has the url like `abcdefghi.cloudfront.net`. The ste
 
    <img src="https://raw.githubusercontent.com/wiki/ks888/LambStatus/images/CustomDomain1.png" width="600">
 
+   This update takes 10-20 minutes since it changes the CloudFront settings.
+
 2. Configure the DNS service
 
    If you're using Route53, [perform the procedures here](http://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-to-cloudfront-distribution.html#routing-to-cloudfront-distribution-config).
