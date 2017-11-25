@@ -17,6 +17,6 @@ By default, the status page has the url like `abcdefghi.cloudfront.net`. The ste
      * `StatusPageSSLCertificate` is the ARN of an AWS Certificate Manager certificate, such as `arn:aws:acm:us-east-1:000000000000:certificate/00000000-0000-0000-0000-000000000000`.
      * `StatusPageURL` is the domain name of your status page.
 
-   <img src="https://raw.githubusercontent.com/wiki/ks888/LambStatus/images/UpdateStack1.png" width="600">
+   <img src="https://raw.githubusercontent.com/wiki/ks888/LambStatus/images/CustomDomain1.png" width="600">
 
 2. CNAME (Route53)
