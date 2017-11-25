@@ -12,7 +12,10 @@ By default, the status page has the url like `abcdefghi.cloudfront.net`. The ste
 
    Open [the CloudFormation page of AWS console](https://console.aws.amazon.com/cloudformation) and update your LambStatus stack.
 
-   On updating the stack, specify `StatusPageSSLCertificate` and `StatusPageURL` parameter values. `StatusPageSSLCertificate` is the ARN of an AWS Certificate Manager certificate, such as `arn:aws:acm:us-east-1:000000000000:certificate/00000000-0000-0000-0000-000000000000`. `StatusPageURL` is the domain name of your status page.
+   On updating the stack, specify `StatusPageSSLCertificate` and `StatusPageURL` parameters.
+
+     * `StatusPageSSLCertificate` is the ARN of an AWS Certificate Manager certificate, such as `arn:aws:acm:us-east-1:000000000000:certificate/00000000-0000-0000-0000-000000000000`.
+     * `StatusPageURL` is the domain name of your status page.
 
    <img src="https://raw.githubusercontent.com/wiki/ks888/LambStatus/images/UpdateStack1.png" width="600">
 
