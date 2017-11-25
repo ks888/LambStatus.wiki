@@ -1,5 +1,7 @@
 By default, the status page has the url like `abcdefghi.cloudfront.net`. The steps below explain how to set up your custom domain.
 
+*Note: don't need to do that on creating a new stack. You can do it later.*
+
 ### Prerequisite
 
 * A SSL/TLS certificate for your custom domain, managed by AWS Certificate Manager
