@@ -1,7 +1,19 @@
 By default, the status page has the url like `abcdefghi.cloudfront.net`. The steps below explain how to set up your custom domain.
 
+### Prerequisite
+
+* A SSL/TLS certificate for your custom domain, managed by AWS Certificate Manager
+
+   See [this page](http://docs.aws.amazon.com/acm/latest/userguide/import-certificate.html) to import your certificate into AWS Certificate Manager, or you may [request a new one](http://docs.aws.amazon.com/acm/latest/userguide/gs-acm-request.html)
+
+### Set up
+
 1. Update your LambStatus stack
 
-2. Settings page
+   Open [the CloudFormation page of AWS console](https://console.aws.amazon.com/cloudformation) and update your LambStatus stack.
 
-3. CNAME (Route53)
+   On updating the stack, specify `StatusPageSSLCertificate` and `StatusPageURL` parameter values. `StatusPageSSLCertificate` is the ARN of an AWS Certificate Manager certificate, such as `arn:aws:acm:us-east-1:000000000000:certificate/00000000-0000-0000-0000-000000000000`. `StatusPageURL` is the domain name of your status page.
+
+   <img src="https://raw.githubusercontent.com/wiki/ks888/LambStatus/images/UpdateStack1.png" width="600">
+
+2. CNAME (Route53)
