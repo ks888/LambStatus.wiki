@@ -4,9 +4,11 @@ By default, the status page has the url like `abcdefghi.cloudfront.net`. The ste
 
 ### Prerequisite
 
-* A SSL/TLS certificate for your custom domain, managed by AWS Certificate Manager
+* A SSL/TLS certificate for your custom domain, managed by AWS Certificate Manager (ACM)
 
-   See [this page](http://docs.aws.amazon.com/acm/latest/userguide/import-certificate.html) to import your certificate into AWS Certificate Manager, or you may [request a new one](http://docs.aws.amazon.com/acm/latest/userguide/gs-acm-request.html)
+   *Note: Due to [the limitation of the AWS](http://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cnames-and-https-requirements.html#https-requirements-aws-region), you must have the certificate in **the US East (N. Virginia) region**.*
+
+   See [this page](http://docs.aws.amazon.com/acm/latest/userguide/import-certificate.html) to import your certificate into ACM, or you may [request a new one](http://docs.aws.amazon.com/acm/latest/userguide/gs-acm-request.html)
 
 ### Set up
 
